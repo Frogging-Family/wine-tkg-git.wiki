@@ -8,7 +8,12 @@ The default config file is next to the PKGBUILD and called "customization.cfg". 
 If you want to use patches that aren't already provided by wine-tkg-git, you can add them to the `wine-tkg-userpatches` directory and follow the rules detailed [HERE](https://github.com/Tk-Glitch/PKGBUILDS/tree/master/wine-tkg-git/wine-tkg-userpatches).
 
 ## DEPENDENCIES
-On Arch and other pacman distros, the PKGBUILD will resolve the required dependencies for you.
+On Arch and other pacman distros, the wine-tkg-git PKGBUILD will resolve the required dependencies for you if you call `makepkg` with the `-s` argument.
+In case you're building proton-tkg and/or are missing dependencies (or do not want to use the PKGBUILD), in your customization.cfg (proton-tkg.cfg for proton-tkg) or external config file, set the following:
+```
+# Set to the distro of your choice to attempt dependency resolution. Valid options are "debuntu" (for debian, ubuntu and similar), "fedora" or "archlinux".
+_nomakepkg_dep_resolution_distro="archlinux"
+```
 
 -----
 
